@@ -18,18 +18,12 @@
   .from span { color: #c9a96e; }
   .body { padding: 2rem; }
   .section-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #444; margin-bottom: 12px; }
-
-  /* Player */
   .player { background: #0a0a0a; border: 0.5px solid #222; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
-  .song-info { margin-bottom: 14px; }
-  .song-name { font-family: 'Playfair Display', serif; font-size: 16px; color: #f0ebe0; }
-  .song-meta { font-size: 11px; color: #444; margin-top: 2px; letter-spacing: 1px; }
+  .song-name { font-family: 'Playfair Display', serif; font-size: 16px; color: #f0ebe0; margin-bottom: 14px; }
   .progress-bar { width: 100%; height: 2px; background: #1e1e1e; border-radius: 2px; cursor: pointer; margin-bottom: 6px; }
   .progress-fill { height: 100%; background: #c9a96e; border-radius: 2px; width: 0%; transition: width 0.1s linear; pointer-events: none; }
   .time-row { display: flex; justify-content: space-between; margin-bottom: 16px; }
   .time { font-size: 10px; color: #444; }
-
-  /* Controls */
   .controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .ctrl-btn { width: 36px; height: 36px; border-radius: 50%; background: transparent; border: 0.5px solid #2a2a2a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s; }
   .ctrl-btn:hover { background: #1a1a1a; border-color: #555; }
@@ -42,17 +36,11 @@
   .pause-icon { width: 18px; height: 18px; fill: #0d0d0d; display: none; }
   .playing .play-icon { display: none; }
   .playing .pause-icon { display: block; }
-
-  /* Download */
   .download-row { display: flex; justify-content: center; margin-top: 14px; }
   .download-btn { font-size: 10px; letter-spacing: 2px; color: #444; text-decoration: none; text-transform: uppercase; display: flex; align-items: center; gap: 6px; transition: color 0.15s; }
   .download-btn:hover { color: #c9a96e; }
   .download-btn svg { width: 12px; height: 12px; fill: currentColor; }
-
-  /* Divider */
   .divider { height: 0.5px; background: #1e1e1e; margin: 1.5rem 0; }
-
-  /* Toggle */
   .toggle { margin-bottom: 10px; border: 0.5px solid #1e1e1e; border-radius: 10px; overflow: hidden; }
   .toggle-header { padding: 12px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; background: #0a0a0a; user-select: none; }
   .toggle-arrow { font-size: 9px; color: #444; transition: transform 0.2s; }
@@ -65,8 +53,6 @@
   .lyrics .stanza:last-child { margin-bottom: 0; }
   .chorus { font-size: 15px; font-weight: 500; color: #e0be85; }
   .message-text { font-family: 'Playfair Display', serif; font-size: 14px; color: #b0a090; line-height: 1.9; font-style: italic; }
-
-  /* Footer */
   .footer { text-align: center; font-size: 10px; color: #2a2a2a; letter-spacing: 2px; padding: 1rem 2rem 1.5rem; border-top: 0.5px solid #1a1a1a; }
   .footer span { color: #c9a96e; opacity: 0.5; }
 </style>
@@ -84,11 +70,7 @@
     <p class="section-label">ascolta</p>
 
     <div class="player">
-      <div class="song-info">
-        <div class="song-name">Sofia</div>
-        <div class="song-meta">Regalando Musica · 2024</div>
-      </div>
-
+      <div class="song-name">Sofia</div>
       <div class="progress-bar" id="progressBar" onclick="seek(event)">
         <div class="progress-fill" id="progressFill"></div>
       </div>
@@ -96,31 +78,24 @@
         <span class="time" id="currentTime">0:00</span>
         <span class="time" id="totalTime">0:00</span>
       </div>
-
       <div class="controls">
-        <!-- Torna inizio -->
         <button class="ctrl-btn" onclick="restart()" title="Ricomincia">
           <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
         </button>
-        <!-- Indietro 10s -->
         <button class="ctrl-btn" onclick="skip(-10)" title="Indietro 10s">
-          <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/><text x="8.5" y="15" font-size="5" fill="#777" font-family="sans-serif">10</text></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
         </button>
-        <!-- Play/Pausa -->
         <button class="play-btn" id="playBtn" onclick="togglePlay()">
           <svg class="play-icon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
           <svg class="pause-icon" viewBox="0 0 24 24"><rect x="5" y="3" width="4" height="18" rx="1"/><rect x="15" y="3" width="4" height="18" rx="1"/></svg>
         </button>
-        <!-- Avanti 10s -->
         <button class="ctrl-btn" onclick="skip(10)" title="Avanti 10s">
-          <svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/><text x="8.5" y="15" font-size="5" fill="#777" font-family="sans-serif">10</text></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/></svg>
         </button>
-        <!-- Ripeti -->
         <button class="ctrl-btn" id="repeatBtn" onclick="toggleRepeat()" title="Ripeti">
           <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
         </button>
       </div>
-
       <div class="download-row">
         <a class="download-btn" href="Sofia.mp3" download="Sofia - Regalando Musica.mp3">
           <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -130,7 +105,6 @@
     </div>
 
     <audio id="audio" src="Sofia.mp3"></audio>
-
     <div class="divider"></div>
 
     <div class="toggle" onclick="toggleSection(this)">
@@ -166,75 +140,18 @@
 </div>
 
 <script>
-  const audio = document.getElementById('audio');
-  const btn = document.getElementById('playBtn');
-  const fill = document.getElementById('progressFill');
-  const cur = document.getElementById('currentTime');
-  const tot = document.getElementById('totalTime');
-  const repeatBtn = document.getElementById('repeatBtn');
-  let isRepeat = false;
-
-  function fmt(s) {
-    if (isNaN(s)) return '0:00';
-    const m = Math.floor(s / 60);
-    const sec = Math.floor(s % 60);
-    return m + ':' + (sec < 10 ? '0' : '') + sec;
-  }
-
-  audio.addEventListener('timeupdate', () => {
-    if (!audio.duration) return;
-    fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
-    cur.textContent = fmt(audio.currentTime);
-  });
-
-  audio.addEventListener('loadedmetadata', () => {
-    tot.textContent = fmt(audio.duration);
-  });
-
-  audio.addEventListener('ended', () => {
-    if (isRepeat) {
-      audio.currentTime = 0;
-      audio.play();
-    } else {
-      btn.classList.remove('playing');
-      fill.style.width = '0%';
-      cur.textContent = '0:00';
-    }
-  });
-
-  function togglePlay() {
-    if (audio.paused) {
-      audio.play();
-      btn.classList.add('playing');
-    } else {
-      audio.pause();
-      btn.classList.remove('playing');
-    }
-  }
-
-  function seek(e) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const pct = (e.clientX - rect.left) / rect.width;
-    audio.currentTime = pct * audio.duration;
-  }
-
-  function skip(sec) {
-    audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + sec));
-  }
-
-  function restart() {
-    audio.currentTime = 0;
-    if (audio.paused) { audio.play(); btn.classList.add('playing'); }
-  }
-
-  function toggleRepeat() {
-    isRepeat = !isRepeat;
-    repeatBtn.classList.toggle('active', isRepeat);
-  }
-
-  function toggleSection(el) {
-    el.classList.toggle('open');
-  }
+  const audio=document.getElementById('audio'),btn=document.getElementById('playBtn'),fill=document.getElementById('progressFill'),cur=document.getElementById('currentTime'),tot=document.getElementById('totalTime'),repeatBtn=document.getElementById('repeatBtn');
+  let isRepeat=false;
+  function fmt(s){if(isNaN(s))return'0:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec;}
+  audio.addEventListener('timeupdate',()=>{if(!audio.duration)return;fill.style.width=(audio.currentTime/audio.duration*100)+'%';cur.textContent=fmt(audio.currentTime);});
+  audio.addEventListener('loadedmetadata',()=>{tot.textContent=fmt(audio.duration);});
+  audio.addEventListener('ended',()=>{if(isRepeat){audio.currentTime=0;audio.play();}else{btn.classList.remove('playing');fill.style.width='0%';cur.textContent='0:00';}});
+  function togglePlay(){if(audio.paused){audio.play();btn.classList.add('playing');}else{audio.pause();btn.classList.remove('playing');}}
+  function seek(e){const rect=e.currentTarget.getBoundingClientRect();audio.currentTime=((e.clientX-rect.left)/rect.width)*audio.duration;}
+  function skip(sec){audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+sec));}
+  function restart(){audio.currentTime=0;if(audio.paused){audio.play();btn.classList.add('playing');}}
+  function toggleRepeat(){isRepeat=!isRepeat;repeatBtn.classList.toggle('active',isRepeat);}
+  function toggleSection(el){el.classList.toggle('open');}
 </script>
 </body>
 </html>

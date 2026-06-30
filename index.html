@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofia — La tua canzone</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; background: #0d0d0d; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+  .card { width: 100%; max-width: 480px; background: #111; border: 0.5px solid #2a2a2a; border-radius: 20px; overflow: hidden; }
+  .top { background: linear-gradient(160deg, #1a1208, #0d1a12, #0d0d1a); padding: 2.5rem 2rem 2rem; text-align: center; border-bottom: 0.5px solid #1e1e1e; }
+  .badge { display: inline-block; font-size: 10px; letter-spacing: 3px; color: #c9a96e; text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0.8; }
+  .gift-icon { font-size: 36px; margin-bottom: 1rem; display: block; }
+  .title { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 400; color: #f5f0e8; line-height: 1.2; margin-bottom: 6px; }
+  .title em { font-style: italic; color: #c9a96e; }
+  .from { font-size: 12px; color: #666; letter-spacing: 1.5px; margin-top: 1rem; }
+  .from span { color: #c9a96e; }
+  .body { padding: 2rem; }
+  .section-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #444; margin-bottom: 12px; }
+  .player { background: #0a0a0a; border: 0.5px solid #222; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .player-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .play-btn { width: 44px; height: 44px; border-radius: 50%; background: #c9a96e; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.15s, background 0.15s; }
+  .play-btn:hover { background: #e0be85; transform: scale(1.05); }
+  .play-icon { width: 16px; height: 16px; fill: #0d0d0d; margin-left: 2px; }
+  .pause-icon { width: 16px; height: 16px; fill: #0d0d0d; display: none; }
+  .playing .play-icon { display: none; }
+  .playing .pause-icon { display: block; }
+  .song-name { font-family: 'Playfair Display', serif; font-size: 16px; color: #f0ebe0; }
+  .song-meta { font-size: 11px; color: #444; margin-top: 2px; letter-spacing: 1px; }
+  .progress-bar { width: 100%; height: 2px; background: #1e1e1e; border-radius: 2px; cursor: pointer; position: relative; }
+  .progress-fill { height: 100%; background: #c9a96e; border-radius: 2px; width: 0%; transition: width 0.1s linear; pointer-events: none; }
+  .time-row { display: flex; justify-content: space-between; margin-top: 6px; }
+  .time { font-size: 10px; color: #444; }
+  .divider { height: 0.5px; background: #1e1e1e; margin: 1.5rem 0; }
+  .toggle { margin-bottom: 10px; border: 0.5px solid #1e1e1e; border-radius: 10px; overflow: hidden; }
+  .toggle-header { padding: 12px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; background: #0a0a0a; user-select: none; }
+  .toggle-arrow { font-size: 9px; color: #444; transition: transform 0.2s; }
+  .toggle.open .toggle-arrow { transform: rotate(90deg); }
+  .toggle-label { font-size: 13px; color: #888; letter-spacing: 0.5px; }
+  .toggle-body { display: none; padding: 1rem 1.25rem 1.25rem; background: #0d0d0d; border-top: 0.5px solid #1e1e1e; }
+  .toggle.open .toggle-body { display: block; }
+  .lyrics { font-family: 'Playfair Display', serif; font-size: 14px; color: #c9a96e; line-height: 2.2; font-style: italic; }
+  .lyrics .stanza { margin-bottom: 1.2rem; }
+  .lyrics .stanza:last-child { margin-bottom: 0; }
+  .chorus { font-size: 15px; font-weight: 500; color: #e0be85; }
+  .message-text { font-family: 'Playfair Display', serif; font-size: 14px; color: #b0a090; line-height: 1.9; font-style: italic; }
+  .footer { text-align: center; font-size: 10px; color: #2a2a2a; letter-spacing: 2px; padding: 1rem 2rem 1.5rem; border-top: 0.5px solid #1a1a1a; }
+  .footer span { color: #c9a96e; opacity: 0.5; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <p class="badge">un regalo speciale per te</p>
+    <span class="gift-icon">🎁</span>
+    <h1 class="title">Sofia<br><em>la tua canzone</em></h1>
+    <p class="from">da <span>Marco</span> &nbsp;·&nbsp; Rimini, estate 2021</p>
+  </div>
+  <div class="body">
+    <p class="section-label">ascolta</p>
+    <div class="player">
+      <div class="player-row">
+        <button class="play-btn" id="playBtn" onclick="togglePlay()">
+          <svg class="play-icon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24"><rect x="5" y="3" width="4" height="18" rx="1"/><rect x="15" y="3" width="4" height="18" rx="1"/></svg>
+        </button>
+        <div>
+          <div class="song-name">Sofia</div>
+          <div class="song-meta">Regalando Musica · 2024</div>
+        </div>
+      </div>
+      <div class="progress-bar" id="progressBar" onclick="seek(event)">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="time-row">
+        <span class="time" id="currentTime">0:00</span>
+        <span class="time" id="totalTime">3:24</span>
+      </div>
+    </div>
+    <audio id="audio" src="Sofia.mp3"></audio>
+    <div class="divider"></div>
+    <div class="toggle" onclick="toggleSection(this)">
+      <div class="toggle-header">
+        <span class="toggle-arrow">▶</span>
+        <span class="toggle-label">📜 &nbsp;Testo della canzone</span>
+      </div>
+      <div class="toggle-body">
+        <div class="lyrics">
+          <div class="stanza">Era agosto e faceva caldo<br>tu leggevi un libro sulla riva<br>ogni tanto alzavi gli occhi al tramonto<br>come se aspettassi qualcosa</div>
+          <div class="stanza">Io non sapevo ancora il tuo nome<br>non sapevo niente di te<br>eppure non riuscivo a smettere<br>di guardarti</div>
+          <div class="stanza">Ti ho chiesto che libro leggevi<br>non sapevo cosa dirti<br>mi hai risposto sorridendo<br>e da lì non ci siamo più fermati</div>
+          <div class="stanza">Hai una voce che abbassa il rumore<br>di tutto quello che ho dentro<br>e quando ridi mi sembra<br>di essere esattamente dove voglio stare</div>
+          <div class="stanza">Sofia<br>non so quando è successo<br>ma ad un certo punto<br>senza che me ne accorgessi<br>eri diventata la cosa più bella<br>che avessi mai incontrato</div>
+          <div class="stanza chorus">E non lo so com'è successo<br>non lo so quando è cambiato tutto<br>so soltanto che adesso<br>senza te non sono più io<br>Sofia — resta qui</div>
+          <div class="stanza">Era il 2021<br>e io non sapevo ancora<br>che quella sera sulla riva<br>mi avresti cambiato la vita<br>bastava un tramonto<br>bastavi tu</div>
+        </div>
+      </div>
+    </div>
+    <div class="toggle" onclick="toggleSection(this)">
+      <div class="toggle-header">
+        <span class="toggle-arrow">▶</span>
+        <span class="toggle-label">💌 &nbsp;Un messaggio per te</span>
+      </div>
+      <div class="toggle-body">
+        <p class="message-text">"Sofia, quella sera a Rimini ho capito che volevo conoscerti. Questa canzone è tutto quello che non sono mai riuscito a dirti a parole. Ti amo."</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Regalando Musica</span> &nbsp;·&nbsp; questa pagina è tua per sempre</div>
+</div>
+<script>
+  const audio = document.getElementById('audio');
+  const btn = document.getElementById('playBtn');
+  const fill = document.getElementById('progressFill');
+  const cur = document.getElementById('currentTime');
+  const tot = document.getElementById('totalTime');
+  function fmt(s) { const m = Math.floor(s/60); const sec = Math.floor(s%60); return m+':'+(sec<10?'0':'')+sec; }
+  audio.addEventListener('timeupdate', () => { if (!audio.duration) return; fill.style.width=(audio.currentTime/audio.duration*100)+'%'; cur.textContent=fmt(audio.currentTime); });
+  audio.addEventListener('loadedmetadata', () => { tot.textContent=fmt(audio.duration); });
+  audio.addEventListener('ended', () => { btn.classList.remove('playing'); });
+  function togglePlay() { if (audio.paused) { audio.play(); btn.classList.add('playing'); } else { audio.pause(); btn.classList.remove('playing'); } }
+  function seek(e) { const rect=e.currentTarget.getBoundingClientRect(); const pct=(e.clientX-rect.left)/rect.width; audio.currentTime=pct*audio.duration; }
+  function toggleSection(el) { el.classList.toggle('open'); }
+</script>
+</body>
+</html>
